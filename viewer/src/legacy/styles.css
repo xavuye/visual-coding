@@ -1,0 +1,263 @@
+/* =========================================================================
+   Visual Scripting — React Flow Viewer — styles
+   ========================================================================= */
+
+/* ── Reset / Root ──────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  color: #d4d4d4;
+  background: #1e1e1e;
+}
+
+/* ── App layout ────────────────────────────────────────────────────── */
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.header-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.header-status {
+  margin-left: auto;
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: #3c3c3c;
+  color: #d4d4d4;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: #505050;
+}
+
+.btn-sec {
+  background: transparent;
+  border-color: #555;
+}
+
+.btn-sec:hover {
+  background: #3c3c3c;
+}
+
+/* ── Main area (graph + code) ──────────────────────────────────────── */
+
+.main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.graph-panel {
+  flex: 1;
+  position: relative;
+}
+
+/* ── Code panel ────────────────────────────────────────────────────── */
+
+.code-panel {
+  width: 340px;
+  min-width: 260px;
+  background: #1e1e1e;
+  border-left: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.code-lang {
+  font-weight: 400;
+  font-size: 11px;
+  color: #888;
+}
+
+.code-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.code-lines {
+  padding: 4px 0;
+}
+
+.code-line {
+  display: flex;
+  padding: 0 8px 0 0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.code-line-num {
+  display: inline-block;
+  width: 36px;
+  text-align: right;
+  padding-right: 10px;
+  color: #555;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.code-line-hl {
+  background: rgba(255, 200, 0, 0.12);
+}
+
+.code-panel-empty {
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Loading screen ────────────────────────────────────────────────── */
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+.loading-box {
+  text-align: center;
+  color: #999;
+}
+
+.loading-box h1 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #d4d4d4;
+}
+
+/* ── Detail panel (overlays bottom-left corner) ─────────────────────── */
+
+.detail-panel {
+  background: #2d2d2d;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 10px 14px;
+  min-width: 200px;
+  max-width: 320px;
+  font-size: 12px;
+}
+
+.detail-row {
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.detail-label {
+  display: inline-block;
+  width: 72px;
+  font-weight: 600;
+  color: #888;
+}
+
+/* ── React Flow overrides ──────────────────────────────────────────── */
+
+.react-flow__background {
+  background: #1e1e1e !important;
+}
+
+.react-flow__edge-path {
+  stroke-opacity: 0.75;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-opacity: 1;
+  stroke-width: 2.5 !important;
+}
+
+.react-flow__minimap {
+  border-radius: 4px;
+}
+
+.react-flow__controls button {
+  background: #2d2d2d;
+  border-color: #555;
+  color: #d4d4d4;
+}
+
+.react-flow__controls button:hover {
+  background: #3c3c3c;
+}
+
+.react-flow__controls button svg {
+  fill: #d4d4d4;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

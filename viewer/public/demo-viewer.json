@@ -1,0 +1,435 @@
+{
+  "name": "Parsed Graph",
+  "language": "cpp",
+  "sourceCode": "\n#include <iostream>\n#include <string>\n#include <vector>\n\n// Calculates the factorial recursively\nint factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\n// Checks if a number is prime\nbool isPrime(int num) {\n    if (num < 2) return false;\n    for (int i = 2; i * i <= num; i++) {\n        if (num % i == 0) return false;\n    }\n    return true;\n}\n\n// Greets a user by name\nvoid greet(std::string name) {\n    std::cout << \"Hello, \" << name << \"!\" << std::endl;\n}\n\n// Unused utility - dead code\ndouble square(double x) {\n    return x * x;\n}\n\nstruct Point {\n    double x;\n    double y;\n    double distance();\n};\n\nclass Shape {\n    int sides;\n    std::string name;\n    double area();\n};\n\nint main() {\n    greet(\"World\");\n    int n = 10;\n    int fact = factorial(n);\n    std::cout << \"Factorial of \" << n << \" is \" << fact << std::endl;\n\n    for (int i = 2; i <= 20; i++) {\n        if (isPrime(i)) {\n            std::cout << i << \" is prime\" << std::endl;\n        }\n    }\n\n    std::vector<int> primes;\n    for (int i = 2; i <= 50; i++) {\n        if (isPrime(i)) {\n            primes.push_back(i);\n        }\n    }\n\n    std::cout << \"Found \" << primes.size() << \" primes\" << std::endl;\n    return 0;\n}\n",
+  "nodes": [
+    {
+      "id": "n4",
+      "label": "factorial",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 5,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 7,
+          "name": "n",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 6,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 8,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "comment": "Calculates the factorial recursively",
+      "isDeadCode": false,
+      "isEntry": false,
+      "bodyLines": [
+        "if (n <= 1) {",
+        "}"
+      ],
+      "returnExpr": "1",
+      "calls": [
+        "factorial"
+      ],
+      "position": {
+        "x": 0,
+        "y": 180
+      },
+      "metadata": {
+        "body": [
+          "if (n <= 1) {",
+          "return 1;",
+          "}",
+          "return n * factorial(n - 1);"
+        ]
+      }
+    },
+    {
+      "id": "n9",
+      "label": "isPrime",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 10,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 12,
+          "name": "num",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 11,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 13,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "bool"
+        }
+      ],
+      "comment": "Checks if a number is prime",
+      "isDeadCode": false,
+      "isEntry": false,
+      "bodyLines": [
+        "if (num < 2) return false;",
+        "for (int i = 2; i * i <= num; i++) {",
+        "if (num % i == 0) return false;",
+        "}"
+      ],
+      "returnExpr": "true",
+      "position": {
+        "x": 0,
+        "y": 300
+      },
+      "metadata": {
+        "body": [
+          "if (num < 2) return false;",
+          "for (int i = 2; i * i <= num; i++) {",
+          "if (num % i == 0) return false;",
+          "}",
+          "return true;"
+        ]
+      }
+    },
+    {
+      "id": "n14",
+      "label": "greet",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 15,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 17,
+          "name": "name",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 16,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        }
+      ],
+      "comment": "Greets a user by name",
+      "isDeadCode": false,
+      "isEntry": false,
+      "bodyLines": [
+        "std::cout << \"Hello, \" << name << \"!\" << std::endl;"
+      ],
+      "position": {
+        "x": 0,
+        "y": 420
+      },
+      "metadata": {
+        "body": [
+          "std::cout << \"Hello, \" << name << \"!\" << std::endl;"
+        ]
+      }
+    },
+    {
+      "id": "n18",
+      "label": "square",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#BDC3C7",
+      "fill": "#FFFFFF",
+      "borderStyle": "dashed",
+      "inputs": [
+        {
+          "id": 19,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 21,
+          "name": "x",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "double"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 20,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 22,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "double"
+        }
+      ],
+      "comment": "Unused utility - dead code",
+      "isDeadCode": true,
+      "isEntry": false,
+      "returnExpr": "x * x",
+      "position": {
+        "x": 0,
+        "y": 540
+      },
+      "metadata": {
+        "body": [
+          "return x * x;"
+        ]
+      }
+    },
+    {
+      "id": "n23",
+      "label": "Point",
+      "category": "CONTAINER",
+      "status": "normal",
+      "color": "#BDC3C7",
+      "fill": "#FFFFFF",
+      "borderStyle": "dashed",
+      "inputs": [],
+      "outputs": [],
+      "isDeadCode": true,
+      "isEntry": false,
+      "bodyLines": [
+        "double x;",
+        "double y;",
+        "double distance();"
+      ],
+      "position": {
+        "x": 0,
+        "y": 660
+      },
+      "metadata": {
+        "containerType": "struct",
+        "body": [
+          "double x;",
+          "double y;",
+          "double distance();"
+        ]
+      }
+    },
+    {
+      "id": "n24",
+      "label": "Shape",
+      "category": "CONTAINER",
+      "status": "normal",
+      "color": "#BDC3C7",
+      "fill": "#FFFFFF",
+      "borderStyle": "dashed",
+      "inputs": [],
+      "outputs": [],
+      "isDeadCode": true,
+      "isEntry": false,
+      "bodyLines": [
+        "int sides;",
+        "std::string name;",
+        "double area();"
+      ],
+      "position": {
+        "x": 0,
+        "y": 810
+      },
+      "metadata": {
+        "containerType": "class",
+        "body": [
+          "int sides;",
+          "std::string name;",
+          "double area();"
+        ]
+      }
+    },
+    {
+      "id": "n25",
+      "label": "main",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 26,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 27,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 28,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "isDeadCode": false,
+      "isEntry": true,
+      "bodyLines": [
+        "greet(\"World\");",
+        "int n = 10;",
+        "int fact = factorial(n);",
+        "std::cout << \"Factorial of \" << n << \" is \" << fact << std::endl;",
+        "for (int i = 2; i <= 20; i++) {",
+        "if (isPrime(i)) {",
+        "std::cout << i << \" is prime\" << std::endl;",
+        "}",
+        "}",
+        "std::vector<int> primes;",
+        "for (int i = 2; i <= 50; i++) {",
+        "if (isPrime(i)) {",
+        "primes.push_back(i);",
+        "}",
+        "}",
+        "std::cout << \"Found \" << primes.size() << \" primes\" << std::endl;"
+      ],
+      "returnExpr": "0",
+      "calls": [
+        "greet",
+        "factorial",
+        "isPrime",
+        "push_back",
+        "size"
+      ],
+      "position": {
+        "x": 0,
+        "y": 960
+      },
+      "metadata": {
+        "body": [
+          "greet(\"World\");",
+          "int n = 10;",
+          "int fact = factorial(n);",
+          "std::cout << \"Factorial of \" << n << \" is \" << fact << std::endl;",
+          "for (int i = 2; i <= 20; i++) {",
+          "if (isPrime(i)) {",
+          "std::cout << i << \" is prime\" << std::endl;",
+          "}",
+          "}",
+          "std::vector<int> primes;",
+          "for (int i = 2; i <= 50; i++) {",
+          "if (isPrime(i)) {",
+          "primes.push_back(i);",
+          "}",
+          "}",
+          "std::cout << \"Found \" << primes.size() << \" primes\" << std::endl;",
+          "return 0;"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "call_4_4",
+      "from": "n4",
+      "to": "n4",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    },
+    {
+      "id": "call_25_14",
+      "from": "n25",
+      "to": "n14",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    },
+    {
+      "id": "call_25_4",
+      "from": "n25",
+      "to": "n4",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    },
+    {
+      "id": "call_25_9",
+      "from": "n25",
+      "to": "n9",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    }
+  ],
+  "combinedInclude": {
+    "id": "n_includes",
+    "libraries": [
+      "iostream",
+      "string",
+      "vector"
+    ]
+  }
+}

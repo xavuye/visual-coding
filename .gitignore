@@ -1,0 +1,11 @@
+/.github
+/.vscode
+/demo-error-graph.dot
+/demo-graph-min.dot
+/demo-graph.dot
+/demo-graph.vscript
+/demo-viewer.html
+/demo-viewer.json
+/node_modules
+/package-lock.json
+/package.json

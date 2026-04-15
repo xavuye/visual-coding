@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Scripting — Interactive Graph</title>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Consolas, 'Courier New', monospace;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header bar ─────────────────────────────────────────────── */
+#header {
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+#header h1 { font-size: 14px; color: #cccccc; font-weight: normal; }
+#header .controls { display: flex; gap: 8px; align-items: center; }
+#header button {
+  background: #0e639c;
+  color: #fff;
+  border: none;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+}
+#header button:hover { background: #1177bb; }
+#header button.secondary { background: #3c3c3c; }
+#header button.secondary:hover { background: #505050; }
+#header .status { font-size: 11px; color: #888; margin-left: auto; }
+
+/* ── Main layout ────────────────────────────────────────────── */
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Graph panel ────────────────────────────────────────────── */
+#graph-panel {
+  flex: 1;
+  position: relative;
+  background: #2d2d2d;
+}
+#network { width: 100%; height: 100%; }
+
+/* ── Code panel ─────────────────────────────────────────────── */
+#code-panel {
+  width: 400px;
+  background: #1e1e1e;
+  border-left: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+#code-panel.collapsed { width: 0; overflow: hidden; border: none; }
+#code-header {
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#code-content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 4;
+}
+#code-content .line { display: block; }
+#code-content .line-num {
+  display: inline-block;
+  width: 35px;
+  text-align: right;
+  color: #555;
+  margin-right: 12px;
+  user-select: none;
+}
+#code-content .highlight { background: rgba(255, 255, 0, 0.12); }
+
+/* ── Node detail panel ──────────────────────────────────────── */
+#detail-panel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 11px;
+  max-width: 360px;
+  max-height: 250px;
+  overflow: auto;
+  display: none;
+  z-index: 10;
+}
+#detail-panel .dt { color: #888; }
+#detail-panel .dd { color: #d4d4d4; margin-bottom: 4px; }
+#detail-panel .comment-text { color: #E67E22; }
+#detail-panel .error-text { color: #C0392B; }
+
+/* ── Minimap ────────────────────────────────────────────────── */
+#minimap {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 160px;
+  height: 120px;
+  background: rgba(30,30,30,0.85);
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  z-index: 10;
+  overflow: hidden;
+}
+#minimap canvas { width: 100%; height: 100%; }
+
+/* ── Context menu ───────────────────────────────────────────── */
+#context-menu {
+  position: absolute;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  z-index: 100;
+  display: none;
+  min-width: 160px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+#context-menu .item {
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #ccc;
+}
+#context-menu .item:hover { background: #094771; color: #fff; }
+#context-menu .sep { border-top: 1px solid #3c3c3c; margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <h1 id="graph-title">Visual Scripting</h1>
+  <div class="controls">
+    <button onclick="fitAll()">Fit All</button>
+    <button onclick="expandAll()" class="secondary">Expand All</button>
+    <button onclick="collapseAll()" class="secondary">Collapse All</button>
+    <button onclick="toggleCode()" class="secondary" id="btn-code">Hide Code</button>
+  </div>
+  <div class="status" id="status-text">Drop a .json file or click Load</div>
+</div>
+
+<div id="main">
+  <div id="graph-panel">
+    <div id="network"></div>
+    <div id="detail-panel"></div>
+    <div id="context-menu"></div>
+  </div>
+  <div id="code-panel">
+    <div id="code-header">
+      <span>Source Code</span>
+      <span id="code-lang"></span>
+    </div>
+    <div id="code-content">No source code loaded.</div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// Interactive Graph Viewer
+// ============================================================================
+
+let graphData = null;       // ViewerGraph JSON
+let network = null;         // vis.js Network instance
+let nodesDataset = null;    // vis.js DataSet for nodes
+let edgesDataset = null;    // vis.js DataSet for edges
+let expandedNodes = {};     // nodeId -> bool (true = expanded)
+let selectedNodeId = null;
+
+// ── Colors ────────────────────────────────────────────────────────────
+
+const C = {
+  orange: "#E67E22",
+  orangeBg: "#FEF5EC",
+  red: "#C0392B",
+  redBg: "#FDEDEC",
+  grey: "#555555",
+  codeBg: "#F8F8F8",
+  white: "#FFFFFF",
+};
+
+// ── Load graph data ───────────────────────────────────────────────────
+
+function loadGraph(data) {
+  graphData = data;
+  document.getElementById("graph-title").textContent =
+    data.name + " [" + data.language + "]";
+  document.getElementById("status-text").textContent =
+    data.nodes.length + " nodes, " + data.edges.length + " edges" +
+    (data.combinedInclude ? " + " + data.combinedInclude.libraries.length + " includes" : "");
+
+  // Default: collapse all nodes
+  expandedNodes = {};
+  for (const n of data.nodes) expandedNodes[n.id] = false;
+
+  renderCode(data.sourceCode);
+  buildNetwork();
+}
+
+// ── Render source code panel ──────────────────────────────────────────
+
+function renderCode(source) {
+  const el = document.getElementById("code-content");
+  const langEl = document.getElementById("code-lang");
+  if (!source) {
+    el.textContent = "No source code loaded.";
+    langEl.textContent = "";
+    return;
+  }
+  langEl.textContent = graphData.language;
+  const lines = source.split("\n");
+  el.innerHTML = lines.map((line, i) => {
+    const num = i + 1;
+    const escaped = escHtml(line);
+    return '<span class="line" data-line="' + num + '">' +
+      '<span class="line-num">' + num + '</span>' + escaped + '</span>';
+  }).join("\n");
+}
+
+function highlightLines(start, end) {
+  const el = document.getElementById("code-content");
+  // Clear previous highlights
+  el.querySelectorAll(".highlight").forEach(e => e.classList.remove("highlight"));
+  if (start == null) return;
+  for (let i = start; i <= end; i++) {
+    const line = el.querySelector('[data-line="' + i + '"]');
+    if (line) {
+      line.classList.add("highlight");
+      if (i === start) line.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+}
+
+// ── Build vis.js network ──────────────────────────────────────────────
+
+function buildNetwork() {
+  const nodes = [];
+  const edges = [];
+
+  // Combined include node
+  if (graphData.combinedInclude) {
+    const inc = graphData.combinedInclude;
+    nodes.push({
+      id: inc.id,
+      label: buildIncludeLabel(inc.libraries),
+      shape: "box",
+      color: { background: "#F5EEF8", border: "#9B59B6" },
+      font: { face: "Consolas", size: 11, multi: "html", color: "#333" },
+      borderWidth: 2,
+      margin: 10,
+    });
+  }
+
+  // Regular nodes
+  for (const n of graphData.nodes) {
+    nodes.push(buildVisNode(n));
+  }
+
+  // Edges
+  for (const e of graphData.edges) {
+    edges.push(buildVisEdge(e));
+  }
+
+  // Invisible ordering edge: include -> first real node
+  if (graphData.combinedInclude && graphData.nodes.length > 0) {
+    edges.push({
+      id: "_order_inc",
+      from: graphData.combinedInclude.id,
+      to: graphData.nodes[0].id,
+      hidden: true,
+    });
+  }
+
+  nodesDataset = new vis.DataSet(nodes);
+  edgesDataset = new vis.DataSet(edges);
+
+  const container = document.getElementById("network");
+  const options = {
+    layout: {
+      hierarchical: {
+        enabled: true,
+        direction: "UD",
+        sortMethod: "directed",
+        nodeSpacing: 200,
+        levelSeparation: 160,
+        blockShifting: true,
+        edgeMinimization: true,
+      }
+    },
+    physics: {
+      enabled: false,
+    },
+    interaction: {
+      hover: true,
+      tooltipDelay: 200,
+      multiselect: true,
+      navigationButtons: false,
+      keyboard: { enabled: true },
+    },
+    nodes: {
+      shape: "box",
+      font: { face: "Consolas", size: 11, multi: "html", color: "#333" },
+      borderWidth: 2,
+      margin: { top: 8, bottom: 8, left: 12, right: 12 },
+      shadow: { enabled: true, size: 4, x: 2, y: 2, color: "rgba(0,0,0,0.15)" },
+    },
+    edges: {
+      arrows: { to: { enabled: true, scaleFactor: 0.7 } },
+      font: { face: "Consolas", size: 9, align: "top", color: "#888" },
+      smooth: { type: "cubicBezier", roundness: 0.4 },
+    },
+  };
+
+  if (network) network.destroy();
+  network = new vis.Network(container, { nodes: nodesDataset, edges: edgesDataset }, options);
+
+  // Events
+  network.on("click", onNodeClick);
+  network.on("doubleClick", onNodeDoubleClick);
+  network.on("oncontext", onContextMenu);
+  network.on("hoverNode", onNodeHover);
+  network.on("blurNode", onNodeBlur);
+
+  // Hide context menu on regular click
+  document.addEventListener("click", () => {
+    document.getElementById("context-menu").style.display = "none";
+  });
+}
+
+// ── Build vis.js node from ViewerNode ─────────────────────────────────
+
+function buildVisNode(n) {
+  const isExpanded = expandedNodes[n.id];
+  const lines = [];
+
+  // Comment bar
+  if (n.comment) {
+    lines.push('<b style="color: ' + C.orange + '">// ' + escHtml(n.comment) + '</b>');
+  }
+
+  // Header: CATEGORY + name
+  let header = "<b>" + escHtml(n.category) + "</b>\n" + escHtml(n.label);
+  if (n.isEntry) header += "\n<i>[entry point]</i>";
+  if (n.isDeadCode) header += "\n<i>[DEAD CODE - never called]</i>";
+
+  // Build pin text
+  const inputLines = buildPinText(n.inputs, "input", n);
+  const outputLines = buildPinText(n.outputs, "output", n);
+
+  // Combine: inputs | header | outputs (vis.js doesn't do columns, so vertical layout)
+  if (inputLines) lines.push(inputLines);
+  lines.push(header);
+  if (outputLines) lines.push(outputLines);
+
+  // Body (expanded)
+  if (isExpanded && n.bodyLines && n.bodyLines.length > 0) {
+    const bodyText = n.bodyLines.map(l => "  " + escHtml(l)).join("\n");
+    lines.push("---");
+    lines.push('<code style="color: #666">' + bodyText + '</code>');
+    lines.push('<i style="color: ' + C.grey + '">[COLLAPSE]</i>');
+  } else if (n.bodyLines && n.bodyLines.length > 0) {
+    lines.push('<i style="color: ' + C.grey + '">[EXPAND]</i>');
+  }
+
+  // Error bar
+  if (n.status === "error" && n.errorMessage) {
+    const errText = escHtml(n.errorMessage);
+    lines.push('<b style="color: ' + C.red + '">' + errText + '</b>');
+  }
+
+  const label = lines.join("\n");
+
+  // Border style
+  let borderDashes = false;
+  let borderWidthVal = 2;
+  if (n.borderStyle === "dashed") borderDashes = [6, 4];
+  if (n.borderStyle === "bold") borderWidthVal = 3;
+
+  return {
+    id: n.id,
+    label: label,
+    shape: "box",
+    color: { background: n.fill, border: n.color },
+    font: { face: "Consolas", size: 11, multi: "html", color: "#333", align: "left" },
+    borderWidth: borderWidthVal,
+    shapeProperties: { borderDashes: borderDashes },
+    margin: { top: 8, bottom: 8, left: 12, right: 12 },
+    title: n.comment || undefined,
+    _data: n,  // stash the raw data for lookup
+  };
+}
+
+function buildPinText(pins, direction, node) {
+  if (!pins || pins.length === 0) return null;
+
+  const execPins = pins.filter(p => p.kind === "exec");
+  const dataPins = pins.filter(p => p.kind === "data");
+  const parts = [];
+
+  if (direction === "input") {
+    if (execPins.length > 0) parts.push("<b>ARGUMENTS</b>");
+    for (const p of dataPins) parts.push(escHtml(p.name) + ": " + escHtml(p.typeLabel));
+  } else {
+    if (execPins.length > 0) parts.push("<b>RETURN</b>");
+    for (const p of dataPins) {
+      if (node.returnExpr) {
+        parts.push(escHtml(node.returnExpr) + ": " + escHtml(p.typeLabel));
+      } else {
+        parts.push(escHtml(p.typeLabel));
+      }
+    }
+  }
+
+  return parts.join("\n");
+}
+
+function buildIncludeLabel(libs) {
+  return "<b>INCLUDE</b>\n" + libs.map(l => escHtml(l)).join("\n");
+}
+
+// ── Build vis.js edge ─────────────────────────────────────────────────
+
+function buildVisEdge(e) {
+  const dashes = e.style === "dashed" ? [8, 4] : e.style === "dotted" ? [2, 4] : false;
+  return {
+    id: e.id,
+    from: e.from,
+    to: e.to,
+    label: e.label || undefined,
+    color: { color: e.color, highlight: e.color },
+    width: e.width,
+    dashes: dashes,
+    arrows: e.kind === "call" ? { to: { type: "vee", scaleFactor: 0.6 } } : undefined,
+    font: { face: "Consolas", size: 9, color: "#888" },
+    _data: e,
+  };
+}
+
+// ── Events ────────────────────────────────────────────────────────────
+
+function onNodeClick(params) {
+  if (params.nodes.length === 0) {
+    hideDetail();
+    highlightLines(null);
+    selectedNodeId = null;
+    return;
+  }
+  const nodeId = params.nodes[0];
+  selectedNodeId = nodeId;
+
+  // Find node data
+  const visNode = nodesDataset.get(nodeId);
+  const nd = visNode?._data;
+  if (!nd) return;
+
+  showDetail(nd);
+
+  // Highlight related code lines if we have error lines or position data
+  if (nd.errorLines) {
+    highlightLines(nd.errorLines.start, nd.errorLines.end);
+  }
+}
+
+function onNodeDoubleClick(params) {
+  if (params.nodes.length === 0) return;
+  const nodeId = params.nodes[0];
+
+  // Toggle expand/collapse
+  if (expandedNodes[nodeId] !== undefined) {
+    expandedNodes[nodeId] = !expandedNodes[nodeId];
+    const nd = graphData.nodes.find(n => n.id === nodeId);
+    if (nd) {
+      nodesDataset.update(buildVisNode(nd));
+    }
+  }
+}
+
+function onContextMenu(params) {
+  params.event.preventDefault();
+  const nodeId = network.getNodeAt(params.pointer.DOM);
+  if (!nodeId) return;
+
+  selectedNodeId = nodeId;
+  const nd = nodesDataset.get(nodeId)?._data;
+
+  const menu = document.getElementById("context-menu");
+  const items = [];
+
+  // Expand / Collapse
+  if (nd && nd.bodyLines && nd.bodyLines.length > 0) {
+    const isExp = expandedNodes[nodeId];
+    items.push({ label: isExp ? "Collapse" : "Expand", action: () => {
+      expandedNodes[nodeId] = !expandedNodes[nodeId];
+      nodesDataset.update(buildVisNode(nd));
+    }});
+  }
+
+  items.push({ label: "Go to Code", action: () => {
+    if (nd && nd.errorLines) {
+      highlightLines(nd.errorLines.start, nd.errorLines.end);
+    }
+  }});
+
+  items.push({ label: "Focus Connections", action: () => {
+    if (nodeId) {
+      const connectedEdges = network.getConnectedEdges(nodeId);
+      const connectedNodes = network.getConnectedNodes(nodeId);
+      network.selectNodes([nodeId, ...connectedNodes]);
+      network.selectEdges(connectedEdges);
+    }
+  }});
+
+  if (nd && nd.calls && nd.calls.length > 0) {
+    items.push({ sep: true });
+    for (const callName of nd.calls) {
+      items.push({ label: "Jump to: " + callName, action: () => {
+        const target = graphData.nodes.find(n => n.label === callName);
+        if (target) {
+          network.selectNodes([target.id]);
+          network.focus(target.id, { scale: 1.2, animation: true });
+          showDetail(target);
+        }
+      }});
+    }
+  }
+
+  // Render menu
+  let html = "";
+  for (const item of items) {
+    if (item.sep) {
+      html += '<div class="sep"></div>';
+    } else {
+      html += '<div class="item">' + escHtml(item.label) + '</div>';
+    }
+  }
+  menu.innerHTML = html;
+
+  // Attach click handlers
+  const menuItems = menu.querySelectorAll(".item");
+  let idx = 0;
+  for (const item of items) {
+    if (item.sep) continue;
+    const el = menuItems[idx++];
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      menu.style.display = "none";
+      item.action();
+    });
+  }
+
+  menu.style.left = params.pointer.DOM.x + "px";
+  menu.style.top = params.pointer.DOM.y + "px";
+  menu.style.display = "block";
+}
+
+function onNodeHover(params) {
+  document.getElementById("network").style.cursor = "pointer";
+}
+
+function onNodeBlur(params) {
+  document.getElementById("network").style.cursor = "default";
+}
+
+// ── Detail panel ──────────────────────────────────────────────────────
+
+function showDetail(nd) {
+  const panel = document.getElementById("detail-panel");
+  let html = "";
+  html += '<div class="dt">Category</div><div class="dd">' + escHtml(nd.category) + '</div>';
+  html += '<div class="dt">Name</div><div class="dd">' + escHtml(nd.label) + '</div>';
+  html += '<div class="dt">Status</div><div class="dd">' + escHtml(nd.status) + '</div>';
+
+  if (nd.comment) {
+    html += '<div class="dt">Comment</div><div class="dd comment-text">' + escHtml(nd.comment) + '</div>';
+  }
+  if (nd.isDeadCode) {
+    html += '<div class="dd" style="color:#BDC3C7">Dead code - never called</div>';
+  }
+  if (nd.errorMessage) {
+    html += '<div class="dt">Error</div><div class="dd error-text">' + escHtml(nd.errorMessage) + '</div>';
+  }
+  if (nd.returnExpr) {
+    html += '<div class="dt">Returns</div><div class="dd">' + escHtml(nd.returnExpr) + '</div>';
+  }
+  if (nd.calls && nd.calls.length > 0) {
+    html += '<div class="dt">Calls</div><div class="dd">' + nd.calls.map(escHtml).join(", ") + '</div>';
+  }
+  if (nd.inputs.length > 0) {
+    html += '<div class="dt">Inputs</div><div class="dd">' +
+      nd.inputs.filter(p => p.kind === "data").map(p => escHtml(p.name) + ": " + escHtml(p.typeLabel)).join(", ") + '</div>';
+  }
+  if (nd.outputs.length > 0) {
+    html += '<div class="dt">Outputs</div><div class="dd">' +
+      nd.outputs.filter(p => p.kind === "data").map(p => escHtml(p.typeLabel)).join(", ") + '</div>';
+  }
+
+  panel.innerHTML = html;
+  panel.style.display = "block";
+}
+
+function hideDetail() {
+  document.getElementById("detail-panel").style.display = "none";
+}
+
+// ── Controls ──────────────────────────────────────────────────────────
+
+function fitAll() {
+  if (network) network.fit({ animation: true });
+}
+
+function expandAll() {
+  for (const n of graphData.nodes) {
+    if (n.bodyLines && n.bodyLines.length > 0) {
+      expandedNodes[n.id] = true;
+      nodesDataset.update(buildVisNode(n));
+    }
+  }
+}
+
+function collapseAll() {
+  for (const n of graphData.nodes) {
+    if (n.bodyLines && n.bodyLines.length > 0) {
+      expandedNodes[n.id] = false;
+      nodesDataset.update(buildVisNode(n));
+    }
+  }
+}
+
+function toggleCode() {
+  const panel = document.getElementById("code-panel");
+  const btn = document.getElementById("btn-code");
+  if (panel.classList.contains("collapsed")) {
+    panel.classList.remove("collapsed");
+    btn.textContent = "Hide Code";
+  } else {
+    panel.classList.add("collapsed");
+    btn.textContent = "Show Code";
+  }
+  if (network) setTimeout(() => network.fit(), 200);
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────
+
+function escHtml(s) {
+  if (!s) return "";
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// ── File loading ──────────────────────────────────────────────────────
+
+// Drag-and-drop support
+document.addEventListener("dragover", (e) => { e.preventDefault(); });
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      loadGraph(data);
+    } catch (err) {
+      alert("Failed to parse JSON: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+// Auto-load: check for inline data or fetch from default path
+(function autoLoad() {
+  // Check if GRAPH_DATA was embedded inline
+  if (typeof GRAPH_DATA !== "undefined") {
+    loadGraph(GRAPH_DATA);
+    return;
+  }
+  // Try to fetch from default path
+  fetch("demo-viewer.json")
+    .then(r => { if (r.ok) return r.json(); throw new Error("not found"); })
+    .then(data => loadGraph(data))
+    .catch(() => {
+      document.getElementById("status-text").textContent =
+        "Drop a .json viewer file here, or place demo-viewer.json next to this HTML file.";
+    });
+})();
+</script>
+</body>
+</html>

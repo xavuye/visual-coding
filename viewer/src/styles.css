@@ -1,0 +1,714 @@
+/* =========================================================================
+   Visual Scripting — React Flow Viewer — styles
+   ========================================================================= */
+
+/* ── Reset / Root ──────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  color: #d4d4d4;
+  background: #1e1e1e;
+}
+
+:root {
+  --vs-node-text: #1f2937;
+  --vs-node-subtle: #2f3e4e;
+  --vs-node-muted: #4b5563;
+  --vs-add-btn: #314a74;
+  --vs-add-btn-hover: #1d4ed8;
+}
+
+body.cfg-field-contrast {
+  --vs-node-text: #111827;
+  --vs-node-subtle: #0f2137;
+  --vs-node-muted: #1f3450;
+  --vs-add-btn: #0f3f86;
+  --vs-add-btn-hover: #1d4ed8;
+}
+
+/* ── App layout ────────────────────────────────────────────────────── */
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.header-controls { display: flex; gap: 6px; }
+
+.header-status {
+  margin-left: auto;
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: #3c3c3c;
+  color: #d4d4d4;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: #505050; }
+.btn-sec { background: transparent; border-color: #555; }
+.btn-sec:hover { background: #3c3c3c; }
+
+/* ── Main area ─────────────────────────────────────────────────────── */
+
+.main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.graph-panel {
+  flex: 1;
+  position: relative;
+}
+
+/* ── Code panel ────────────────────────────────────────────────────── */
+
+.code-panel {
+  width: 340px;
+  min-width: 260px;
+  background: #1e1e1e;
+  border-left: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.code-lang { font-weight: 400; font-size: 11px; color: #888; }
+.code-scroll { flex: 1; overflow-y: auto; }
+.code-lines { padding: 4px 0; }
+
+.code-line {
+  display: flex;
+  padding: 0 8px 0 0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.code-line-num {
+  display: inline-block;
+  width: 36px;
+  text-align: right;
+  padding-right: 10px;
+  color: #555;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.code-line-hl { background: rgba(255, 200, 0, 0.12); }
+
+.code-panel-empty {
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Loading screen ────────────────────────────────────────────────── */
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+.loading-box { text-align: center; color: #999; }
+.loading-box h1 { font-size: 22px; margin-bottom: 8px; color: #d4d4d4; }
+
+/* ── Detail panel ──────────────────────────────────────────────────── */
+
+.detail-panel {
+  background: #2d2d2d;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 10px 14px;
+  min-width: 200px;
+  max-width: 320px;
+  font-size: 12px;
+}
+
+.detail-row { margin-bottom: 4px; line-height: 1.4; }
+.detail-label { display: inline-block; width: 72px; font-weight: 600; color: #888; }
+
+/* ── Inline editing ────────────────────────────────────────────────── */
+
+.editable-text {
+  border-bottom: 1px dotted transparent;
+  transition: border-color 0.15s;
+}
+
+.editable-text:hover {
+  border-bottom-color: rgba(74, 144, 217, 0.5);
+}
+
+.editable-input {
+  font: inherit;
+  font-size: inherit;
+  color: #0f172a;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1px solid #2563eb;
+  border-radius: 2px;
+  padding: 0 3px;
+  outline: none;
+  caret-color: #0f172a;
+}
+
+.editable-input:focus {
+  box-shadow: 0 0 0 1px rgba(74, 144, 217, 0.4);
+}
+
+.editable-input::placeholder {
+  color: #64748b;
+}
+
+body.cfg-field-contrast .editable-input {
+  color: #f8fafc;
+  background: #0f172a;
+  border-color: #60a5fa;
+  caret-color: #f8fafc;
+}
+
+body.cfg-field-contrast .editable-input::placeholder {
+  color: #93a4bf;
+}
+
+/* ── Add buttons (+ arg, + lib) ────────────────────────────────────── */
+
+.add-btn {
+  font-size: 9px;
+  color: var(--vs-add-btn, #314a74);
+  cursor: pointer;
+  user-select: none;
+  padding: 1px 0;
+  opacity: 0.95;
+  font-weight: 600;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.add-btn:hover {
+  opacity: 1;
+  color: var(--vs-add-btn-hover, #1d4ed8);
+}
+
+/* ── Call dot indicator on body lines ──────────────────────────────── */
+
+.call-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1A5276;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Context menu ──────────────────────────────────────────────────── */
+
+.ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+.ctx-menu {
+  position: fixed;
+  z-index: 1000;
+  background: #2d2d2d;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 4px 0;
+  min-width: 150px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.ctx-item {
+  padding: 6px 16px;
+  cursor: pointer;
+  color: #d4d4d4;
+  transition: background 0.1s;
+}
+
+.ctx-item:hover {
+  background: #094771;
+}
+
+.ctx-separator {
+  border-top: 1px solid #444;
+  margin: 2px 0;
+}
+
+.ctx-item-danger {
+  color: #E74C3C;
+}
+
+.ctx-item-danger:hover {
+  background: #5C1515;
+}
+
+.ctx-group-label {
+  padding: 4px 16px 2px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+/* ── Confirm dialog ────────────────────────────────────────────────── */
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1390;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.confirm-dialog {
+  position: fixed;
+  z-index: 1400;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #2d2d2d;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 20px 24px;
+  min-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.confirm-msg {
+  color: #d4d4d4;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.confirm-cancel {
+  background: #3c3c3c !important;
+  border-color: #555 !important;
+}
+
+.confirm-ok {
+  background: #094771 !important;
+  border-color: #2196F3 !important;
+}
+
+/* ── Config overlay ───────────────────────────────────────────────── */
+
+.config-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1290;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.config-overlay {
+  position: fixed;
+  z-index: 1300;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(980px, calc(100vw - 64px));
+  height: min(82vh, 780px);
+  background: #252526;
+  border: 1px solid #4b4b4b;
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.config-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #3f3f3f;
+  background: #2d2d2d;
+}
+
+.config-overlay-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #dbe8ff;
+  letter-spacing: 0.2px;
+}
+
+.config-overlay-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(460px, 1.2fr) minmax(300px, 1fr);
+  overflow: hidden;
+}
+
+.config-editor-pane,
+.config-preview-pane {
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.config-editor-pane {
+  border-right: 1px solid #3f3f3f;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.config-preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.config-section {
+  border: 1px solid #3f3f3f;
+  border-radius: 6px;
+  background: #2b2b2b;
+  padding: 10px 12px;
+}
+
+.config-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c8dfff;
+  margin-bottom: 10px;
+}
+
+.theme-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.theme-control-label {
+  font-size: 12px;
+  color: #d4d4d4;
+}
+
+.theme-control-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-color-picker {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  background: #1e1e1e;
+}
+
+.theme-color-text {
+  width: 92px;
+  height: 24px;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  background: #1f1f1f;
+  color: #d4d4d4;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  padding: 0 6px;
+}
+
+.theme-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.theme-preview-card {
+  border: 2px solid #5a5a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.theme-preview-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 4px;
+}
+
+.theme-preview-line {
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.theme-preview-actions {
+  margin-top: 6px;
+  border: 1px solid #3f3f3f;
+  border-radius: 6px;
+  padding: 10px;
+  background: #2b2b2b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-preview-action {
+  border: none;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.theme-preview-hover {
+  font-size: 11px;
+}
+
+.config-overlay-footer {
+  border-top: 1px solid #3f3f3f;
+  background: #2d2d2d;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.config-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .config-overlay {
+    width: calc(100vw - 28px);
+    height: calc(100vh - 28px);
+  }
+
+  .config-overlay-body {
+    grid-template-columns: 1fr;
+  }
+
+  .config-editor-pane {
+    border-right: none;
+    border-bottom: 1px solid #3f3f3f;
+  }
+
+  .config-overlay-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .config-overlay-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ── Code textarea (seamless in-place editor) ──────────────────────── */
+
+.code-textarea {
+  min-width: 100%;
+  width: auto;
+  border: none;
+  border-radius: 0;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  background: transparent;
+  color: #444;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+  tab-size: 4;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.code-textarea:focus {
+  background: rgba(74, 144, 217, 0.04);
+}
+
+/* ── Category dropdown ─────────────────────────────────────────────── */
+
+.cat-dropdown {
+  position: fixed;
+  z-index: 1000;
+  background: #2d2d2d;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 6px 0;
+  min-width: 170px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.cat-group {
+  padding: 2px 0;
+}
+
+.cat-group + .cat-group {
+  border-top: 1px solid #444;
+  margin-top: 2px;
+  padding-top: 4px;
+}
+
+.cat-group-label {
+  padding: 3px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cat-item {
+  padding: 5px 14px 5px 24px;
+  cursor: pointer;
+  color: #d4d4d4;
+  transition: background 0.1s;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.cat-item:hover {
+  background: #094771;
+}
+
+.cat-item-active {
+  color: #4FC3F7;
+  font-weight: 600;
+}
+
+.cat-item-active::before {
+  content: '●';
+  margin-left: -12px;
+  margin-right: 4px;
+  font-size: 8px;
+}
+
+/* ── React Flow overrides ──────────────────────────────────────────── */
+
+.react-flow__background { background: #1e1e1e !important; }
+.react-flow__edge-path { stroke-opacity: 0.75; }
+.react-flow__edge.selected .react-flow__edge-path { stroke-opacity: 1; stroke-width: 2.5 !important; }
+/* Ensure edges render below nodes */
+.react-flow__edges { z-index: 0 !important; }
+.react-flow__edgelabel-renderer { z-index: 0 !important; }
+.react-flow__minimap { border-radius: 4px; }
+.react-flow__controls button { background: #2d2d2d; border-color: #555; color: #d4d4d4; }
+.react-flow__controls button:hover { background: #3c3c3c; }
+.react-flow__controls button svg { fill: #d4d4d4; }
+
+/* Hide connection line (since connections are disabled) */
+.react-flow__connection { display: none !important; }
+
+/* Make handles non-interactive visually (no grab cursor) */
+.react-flow__handle {
+  cursor: default !important;
+}
+
+/* High-visibility cursor mode */
+body.cfg-cursor-visibility .react-flow__pane {
+  cursor: grab !important;
+}
+
+body.cfg-cursor-visibility .react-flow__pane:active {
+  cursor: grabbing !important;
+}
+
+body.cfg-cursor-visibility .react-flow__node {
+  cursor: move !important;
+}
+
+body.cfg-cursor-visibility .editable-text,
+body.cfg-cursor-visibility .editable-input,
+body.cfg-cursor-visibility input,
+body.cfg-cursor-visibility textarea {
+  cursor: text !important;
+}
+
+body.cfg-cursor-visibility .add-btn,
+body.cfg-cursor-visibility .btn,
+body.cfg-cursor-visibility .ctx-item,
+body.cfg-cursor-visibility .cat-item {
+  cursor: pointer !important;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #1e1e1e; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }

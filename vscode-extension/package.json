@@ -1,0 +1,73 @@
+{
+  "name": "visual-coding",
+  "displayName": "Visual Coding",
+  "description": "Visualize and edit source code as interactive node graphs. Open any code file and switch between code view and node view.",
+  "version": "0.1.2",
+  "publisher": "xavuye",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "visual coding",
+    "node graph",
+    "visualization",
+    "code visualization",
+    "cpp",
+    "c++",
+    "visual scripting"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "visualScripting.openVisualView",
+        "title": "Open Visual Node View",
+        "category": "Visual Coding",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "visualScripting.openDefaultView",
+        "title": "Open Default Code View",
+        "category": "Visual Coding",
+        "icon": "$(code)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "visualScripting.openVisualView",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .c",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "visualScripting.openVisualView",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .c",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository",
+    "publish": "npx @vscode/vsce publish --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}

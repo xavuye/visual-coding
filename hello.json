@@ -1,0 +1,195 @@
+{
+  "name": "Parsed Graph",
+  "language": "cpp",
+  "sourceCode": "#include <iostream>\n\n// Simple hello world\nvoid sayHello() {\n    std::cout << \"Hello! there\" << std::endl;\n}\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    sayHello();\n    int result = add(3, 5);\n    std::cout << \"3 + 5 = \" << result << std::endl;\n    return 0;\n}\n",
+  "nodes": [
+    {
+      "id": "n2",
+      "label": "sayHello",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 3,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 4,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        }
+      ],
+      "comment": "Simple hello world",
+      "isDeadCode": false,
+      "isEntry": false,
+      "bodyLines": [
+        "std::cout << \"Hello! there\" << std::endl;"
+      ],
+      "position": {
+        "x": 0,
+        "y": 60
+      },
+      "metadata": {
+        "body": [
+          "std::cout << \"Hello! there\" << std::endl;"
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "label": "add",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 6,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 8,
+          "name": "a",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "int"
+        },
+        {
+          "id": 9,
+          "name": "b",
+          "direction": "input",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 7,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 10,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "isDeadCode": false,
+      "isEntry": false,
+      "returnExpr": "a + b",
+      "position": {
+        "x": 0,
+        "y": 180
+      },
+      "metadata": {
+        "body": [
+          "return a + b;"
+        ]
+      }
+    },
+    {
+      "id": "n11",
+      "label": "main",
+      "category": "FUNCTION",
+      "status": "normal",
+      "color": "#4A90D9",
+      "fill": "#EAF4FB",
+      "borderStyle": "solid",
+      "inputs": [
+        {
+          "id": 12,
+          "name": "exec",
+          "direction": "input",
+          "kind": "exec",
+          "typeLabel": "exec"
+        }
+      ],
+      "outputs": [
+        {
+          "id": 13,
+          "name": "then",
+          "direction": "output",
+          "kind": "exec",
+          "typeLabel": "exec"
+        },
+        {
+          "id": 14,
+          "name": "return",
+          "direction": "output",
+          "kind": "data",
+          "typeLabel": "int"
+        }
+      ],
+      "isDeadCode": false,
+      "isEntry": true,
+      "bodyLines": [
+        "sayHello();",
+        "int result = add(3, 5);",
+        "std::cout << \"3 + 5 = \" << result << std::endl;"
+      ],
+      "returnExpr": "0",
+      "calls": [
+        "sayHello",
+        "add"
+      ],
+      "position": {
+        "x": 0,
+        "y": 300
+      },
+      "metadata": {
+        "body": [
+          "sayHello();",
+          "int result = add(3, 5);",
+          "std::cout << \"3 + 5 = \" << result << std::endl;",
+          "return 0;"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "call_11_2",
+      "from": "n11",
+      "to": "n2",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    },
+    {
+      "id": "call_11_5",
+      "from": "n11",
+      "to": "n5",
+      "kind": "call",
+      "label": "calls",
+      "color": "#1A5276",
+      "style": "dashed",
+      "width": 1.5
+    }
+  ],
+  "combinedInclude": {
+    "id": "n_includes",
+    "libraries": [
+      "iostream"
+    ]
+  }
+}
